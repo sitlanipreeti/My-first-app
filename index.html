@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1116">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/static/icon.svg">
+<title>Reel Studio</title>
+<style>
+:root{--bg:#0e1116;--panel:#161b22;--panel2:#1c232d;--line:#2a3340;--text:#e8edf3;--mut:#8b97a7;--amber:#ffc21a;--green:#22c55e;--red:#ff4d4d;--blue:#4c8dff;--r:14px}
+:root[data-theme=light]{--bg:#f4f6f9;--panel:#fff;--panel2:#eef1f5;--line:#d9dfe7;--text:#161b22;--mut:#5c6877}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#f4f6f9;--panel:#fff;--panel2:#eef1f5;--line:#d9dfe7;--text:#161b22;--mut:#5c6877}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:20;display:flex;gap:12px;align-items:center;padding:10px 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{font-weight:800;letter-spacing:.2px}.logo b{color:var(--amber)}
+.tabs{display:flex;gap:4px;background:var(--panel);padding:4px;border-radius:999px;border:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:8px 16px;border-radius:999px;color:var(--mut);font-weight:600;min-height:40px}
+.tabs button.on{background:var(--amber);color:#1a1300}
+.sp{flex:1}
+select.proj{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 10px;max-width:200px;min-height:40px}
+.btn{border:1px solid var(--line);background:var(--panel2);padding:9px 14px;border-radius:10px;font-weight:600;cursor:pointer;min-height:40px}
+.btn:hover{border-color:var(--mut)}.btn.pri{background:var(--amber);color:#1a1300;border-color:var(--amber)}.btn.dng{color:var(--red)}.btn.sm{padding:5px 10px;min-height:32px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;padding:16px;max-width:1500px;margin:0 auto}
+@media(max-width:980px){main{grid-template-columns:1fr}.pv{order:-1;position:static!important}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.card h3{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--mut)}
+.pv{position:sticky;top:70px;align-self:start;display:flex;flex-direction:column;gap:10px}
+.phone{background:#000;border-radius:26px;padding:8px;border:1px solid var(--line);width:100%;max-width:340px;margin:0 auto}
+.phone img,.phone video{width:100%;display:block;border-radius:18px;aspect-ratio:9/16;object-fit:cover;background:#111}
+input[type=range]{width:100%;accent-color:var(--amber);height:32px}
+.strip{display:flex;height:26px;border-radius:8px;overflow:hidden;border:1px solid var(--line);cursor:pointer}
+.strip div{height:100%;min-width:3px;border-right:1px solid var(--bg);opacity:.85;font-size:10px;overflow:hidden;white-space:nowrap;padding:5px 4px;color:#0006}
+.k-hook{background:#ff7a59}.k-topic{background:#5ea1ff}.k-dont{background:#ff4d4d}.k-cta{background:var(--amber)}
+.muted{color:var(--mut);font-size:13px}.warn{color:var(--amber)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{min-width:0}
+.col{display:flex;flex-direction:column;gap:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut);font-weight:600}
+input[type=text],input[type=number],textarea,select{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%;color:var(--text);min-height:40px}
+textarea{resize:vertical;min-height:70px;font-family:inherit}textarea.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px;min-height:110px}
+input:focus,textarea:focus,select:focus{outline:2px solid color-mix(in srgb,var(--amber) 60%,transparent);border-color:var(--amber)}
+.beats{display:flex;flex-direction:column;gap:6px}
+.beat{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);cursor:pointer}
+.beat.on{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber) inset}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}.beat .t{flex:1;min-width:0}.beat .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--mut)}
+.ibtn{border:0;background:none;color:var(--mut);padding:6px 8px;border-radius:8px;cursor:pointer;min-width:32px;min-height:32px}.ibtn:hover{background:var(--bg);color:var(--text)}
+.sub{border:1px dashed var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.item{display:grid;grid-template-columns:1fr 96px 64px 36px;gap:6px;align-items:center}@media(max-width:600px){.item{grid-template-columns:1fr 90px 36px}.item .at{display:none}}
+.cap{display:grid;grid-template-columns:1fr 1fr 36px;gap:6px;align-items:center}
+.prog{height:10px;background:var(--bg);border-radius:99px;overflow:hidden;border:1px solid var(--line)}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),#ff9a3c);transition:width .3s}
+.ok{color:var(--green)}.bad{color:var(--red)}
+.check{display:flex;gap:8px;align-items:center;padding:6px 0}.check span.i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;flex:none;background:var(--bg);border:1px solid var(--line)}
+.check.d span.i{background:var(--green);border-color:var(--green);color:#042}
+.thumb{width:84px;aspect-ratio:9/16;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.hide{display:none!important}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--line);padding:10px 16px;border-radius:12px;z-index:50;box-shadow:0 8px 30px #0006;max-width:90vw}
+details summary{cursor:pointer;font-weight:600;padding:6px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Reel <b>Studio</b></div>
+  <div class="tabs" id="tabs"><button data-t="script" class="on">1 · Script</button><button data-t="media">2 · Media</button><button data-t="render">3 · Render</button></div>
+  <div class="sp"></div>
+  <span class="muted" id="saved"></span>
+  <select class="proj" id="projSel" aria-label="Project"></select>
+  <button class="btn sm" id="newBtn">+ New</button>
+  <button class="btn sm" id="themeBtn" title="Theme">◐</button>
+</header>
+<main>
+  <section id="center" class="col"></section>
+  <aside class="pv">
+    <div class="phone"><img id="pvImg" alt="preview"></div>
+    <input type="range" id="pvT" min="0" max="60" step="0.1" value="1">
+    <div class="row"><span class="muted" id="pvLbl"></span><span class="sp"></span><span class="muted" id="pvWords"></span></div>
+    <div class="strip" id="strip" title="Tap to jump"></div>
+  </aside>
+</main>
+<div id="toast" class="hide"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const h=(tag,attrs={},...kids)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs||{})){if(k==='class')e.className=v;else if(k==='html')e.innerHTML=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(v===true)e.setAttribute(k,'');else if(v!==false&&v!=null)e.setAttribute(k,v)}for(const c of kids.flat())if(c!=null&&c!==false)e.append(c.nodeType?c:document.createTextNode(c));return e};
+const api=async(u,o={})=>{const r=await fetch(u,o);let j={};try{j=await r.json()}catch(e){};if(!r.ok||j.error)throw new Error(j.error||('HTTP '+r.status));return j};
+const post=(u,b)=>api(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})});
+let PID=null,ST=null,SPEC=null,TAB='script',SEL=0,saveTimer=null,pvTimer=null,ver=0;
+const KINDS={hook:['Hook','#ff7a59'],topic:['Topic','#5ea1ff'],dont:["Don't-card",'#ff4d4d'],cta:['Call to action','#ffc21a']};
+const wc=t=>(t||'').trim().split(/\s+/).filter(Boolean).length;
+function toast(m,ms=3200){const t=$('#toast');t.textContent=m;t.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.add('hide'),ms)}
+
+/* ---------------- theme ---------------- */
+$('#themeBtn').onclick=()=>{const r=document.documentElement;const d=r.dataset.theme==='light'?'dark':'light';r.dataset.theme=d;try{localStorage.setItem('rs-theme',d)}catch(e){}};
+try{const t=localStorage.getItem('rs-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+
+/* ---------------- projects ---------------- */
+async function loadProjects(sel){
+  const L=await api('/api/projects');const s=$('#projSel');s.innerHTML='';
+  L.forEach(p=>s.append(h('option',{value:p.id},p.name+(p.rendered?' ✓':''))));
+  if(!L.length){const r=await post('/api/projects',{template:'sample'});return loadProjects(r.id)}
+  PID=sel||PID||(L[0].id);s.value=PID;await refresh(true);
+}
+$('#projSel').onchange=e=>{PID=e.target.value;SEL=0;refresh(true)};
+$('#newBtn').onclick=async()=>{
+  const name=prompt('Name for the new reel?','New reel');if(!name)return;
+  const blank=confirm('OK = start from the newborn-skincare example script.\nCancel = blank project.');
+  const r=await post('/api/projects',{name,template:blank?'sample':'blank'});loadProjects(r.id)};
+async function refresh(full){
+  ST=await api('/api/p/'+PID+'/state');SPEC=ST.spec;if(SEL>=SPEC.beats.length)SEL=0;
+  if(full)render();
+  const mx=Math.ceil(ST.duration||10);$('#pvT').max=mx;renderSide();preview();
+}
+function save(){
+  $('#saved').textContent='Saving…';clearTimeout(saveTimer);
+  saveTimer=setTimeout(async()=>{try{await api('/api/p/'+PID+'/spec',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(SPEC)});
+    $('#saved').textContent='Saved';const keep=SEL;await refresh(false);SEL=keep;if(TAB==='media'||TAB==='render')render()}catch(e){$('#saved').textContent='';toast('Not saved: '+e.message)}},650)}
+
+/* ---------------- preview ---------------- */
+function preview(){clearTimeout(pvTimer);pvTimer=setTimeout(()=>{const t=+$('#pvT').value;const img=$('#pvImg');img.src='/api/p/'+PID+'/preview.png?t='+t+'&v='+(++ver);$('#pvLbl').textContent=t.toFixed(1)+'s / '+(ST.duration||0).toFixed(1)+'s'},80)}
+$('#pvT').oninput=preview;
+$('#pvImg').onerror=()=>{};
+function renderSide(){
+  const s=$('#strip');s.innerHTML='';const tot=Math.max(ST.duration||1,1);
+  (ST.beat_times||[]).forEach((b,i)=>{const d=h('div',{class:'k-'+(b.kind||'topic'),style:`width:${(b.t1-b.t0)/tot*100}%`,title:b.label,onclick:()=>{$('#pvT').value=(b.t0+(b.t1-b.t0)*.5).toFixed(1);SEL=SPEC.beats.findIndex(x=>x.id===b.id);if(TAB==='script')render();preview()}});s.append(d)});
+  $('#pvWords').textContent=ST.words.aligned?('✓ synced · '+ST.words.method):(ST.words.stale?'⚠ script changed – re-align':'estimated timing')}
+
+/* ---------------- tabs ---------------- */
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;TAB=b.dataset.t;[...$('#tabs').children].forEach(x=>x.classList.toggle('on',x===b));render()};
+function render(){const c=$('#center');c.innerHTML='';if(!SPEC)return;({script:viewScript,media:viewMedia,render:viewRender})[TAB](c)}
+
+/* ---------------- script tab ---------------- */
+const field=(label,obj,key,{ta,ph,type}={})=>{const i=ta?h('textarea',{placeholder:ph||''}):h('input',{type:type||'text',placeholder:ph||''});i.value=obj[key]??'';i.oninput=()=>{obj[key]=i.value;save()};return h('label',{class:'f'},label,i)};
+function sel(label,opts,get,set){const s=h('select');opts.forEach(([v,t])=>s.append(h('option',{value:v},t)));s.value=get();s.onchange=()=>{set(s.value);save();render()};return h('label',{class:'f'},label,s)}
+function viewScript(c){
+  const tot=SPEC.beats.reduce((a,b)=>a+wc(b.spoken),0);
+  c.append(h('div',{class:'card'},h('div',{class:'row'},h('h3',{style:'margin:0'},'Reel'),h('span',{class:'sp'}),h('span',{class:'chip'},tot+' spoken words'),h('span',{class:'chip'},'≈'+Math.round(tot/2.5)+'s speech')),
+    h('div',{class:'grid2',style:'margin-top:10px'},field('Reel name',SPEC,'name'),field('Instagram handle (watermark + end card)',SPEC,'handle'))));
+  const list=h('div',{class:'beats'});
+  SPEC.beats.forEach((b,i)=>{const bt=ST.beat_times.find(x=>x.id===b.id);
+    list.append(h('div',{class:'beat'+(i===SEL?' on':''),onclick:()=>{SEL=i;render();if(bt){$('#pvT').value=bt.t0.toFixed(1);preview()}}},
+      h('span',{class:'dot',style:'background:'+KINDS[b.kind||'topic'][1]}),h('div',{class:'t'},h('b',{},b.label||b.id),h('span',{class:'muted'},(b.spoken||'').slice(0,60)||'—')),
+      h('span',{class:'chip'},wc(b.spoken)+'w'),
+      h('button',{class:'ibtn',title:'Move up',onclick:e=>{e.stopPropagation();mv(i,-1)}},'↑'),h('button',{class:'ibtn',title:'Move down',onclick:e=>{e.stopPropagation();mv(i,1)}},'↓')))});
+  c.append(h('div',{class:'card'},h('h3',{},'Beats'),list,h('div',{class:'row',style:'margin-top:10px'},
+    ...Object.entries(KINDS).map(([k,[n]])=>h('button',{class:'btn sm',onclick:()=>addBeat(k)},'+ '+n)))));
+  const b=SPEC.beats[SEL];if(b)c.append(editor(b))}
+function mv(i,d){const j=i+d;if(j<0||j>=SPEC.beats.length)return;[SPEC.beats[i],SPEC.beats[j]]=[SPEC.beats[j],SPEC.beats[i]];SEL=j;save();render()}
+function addBeat(kind){let id=kind+'_'+(SPEC.beats.length+1);while(SPEC.beats.some(b=>b.id===id))id+='x';
+  const b={id,label:'New '+KINDS[kind][0].toLowerCase(),kind,spoken:'',captions:[]};
+  if(kind==='hook')b.hook={l1:'',l2:'',big:'',pill:''};if(kind==='topic'){b.pills=[];b.header={text:'',kind:'ok'}}if(kind==='dont')b.dont={t1:"DON'T USE",t2:'THESE',items:['']};if(kind==='cta')b.cta={a:'COMMENT',b:'“PART 2”',c:'for more tips'};
+  SPEC.beats.splice(SEL+1,0,b);SEL++;save();render()}
+function editor(b){
+  const k=b.kind||'topic',card=h('div',{class:'card col'});
+  card.append(h('div',{class:'row'},h('h3',{style:'margin:0;flex:1'},'Edit beat · '+KINDS[k][0]),h('button',{class:'btn sm dng',onclick:()=>{if(SPEC.beats.length>1&&confirm('Delete this beat?')){SPEC.beats.splice(SEL,1);SEL=Math.max(0,SEL-1);save();render()}}},'Delete')));
+  card.append(h('div',{class:'grid2'},field('Label (for you)',b,'label'),sel('Type',Object.entries(KINDS).map(([v,[n]])=>[v,n]),()=>k,v=>{b.kind=v;if(v==='hook'&&!b.hook)b.hook={l1:'',l2:'',big:'',pill:''};if(v==='dont'&&!b.dont)b.dont={t1:"DON'T USE",t2:'THESE',items:['']};if(v==='cta'&&!b.cta)b.cta={a:'COMMENT',b:'“PART 2”',c:''};if(v==='topic'&&!b.pills)b.pills=[]})));
+  const sp=field('What the presenter says (any language — one caption/pill timing per spoken word)',b,'spoken',{ta:true});const cnt=h('span',{class:'muted'},wc(b.spoken)+' words');
+  sp.querySelector('textarea').addEventListener('input',e=>cnt.textContent=wc(e.target.value)+' words');card.append(sp,cnt);
+  if(k==='hook'){b.hook=b.hook||{};card.append(h('div',{class:'sub'},h('b',{},'Hook text (stacks on screen)'),h('div',{class:'grid2'},field('Line 1 (white)',b.hook,'l1'),field('Line 2 (amber)',b.hook,'l2'),field('Big word (red)',b.hook,'big'),field('Pill',b.hook,'pill'))))}
+  if(k==='cta'){b.cta=b.cta||{};card.append(h('div',{class:'sub'},h('b',{},'Call to action'),h('div',{class:'grid2'},field('Top',b.cta,'a'),field('Keyword (amber, big)',b.cta,'b')),field('Small line',b.cta,'c')))}
+  if(k==='dont'){b.dont=b.dont||{items:[]};const box=h('div',{class:'sub'},h('b',{},"Don't-card"),h('div',{class:'grid2'},field('Title 1 (red)',b.dont,'t1'),field('Title 2 (white)',b.dont,'t2')));
+    (b.dont.items||[]).forEach((it,i)=>{const inp=h('input',{type:'text',placeholder:'Item'});inp.value=it;inp.oninput=()=>{b.dont.items[i]=inp.value;save()};box.append(h('div',{class:'row'},h('div',{style:'flex:1'},inp),h('button',{class:'ibtn',onclick:()=>{b.dont.items.splice(i,1);save();render()}},'✕')))});
+    box.append(h('button',{class:'btn sm',onclick:()=>{b.dont.items.push('');save();render()}},'+ Item'));card.append(box)}
+  if(k==='topic'){
+    b.header=b.header||{text:'',kind:'ok'};
+    card.append(h('div',{class:'sub'},h('b',{},'Header badge'),h('div',{class:'grid2'},field('Text (e.g. NO KAJAL IN EYES)',b.header,'text'),sel('Style',[['ok','✓ Do (green)'],['no','✕ Avoid (red)'],['warn','! Warning (amber)'],['info','i Info (blue)']],()=>b.header.kind||'ok',v=>b.header.kind=v))));
+    const pb=h('div',{class:'sub'},h('b',{},'Pills (appear one by one while spoken)'));b.pills=b.pills||[];
+    b.pills.forEach((p,i)=>{const t=h('input',{type:'text',placeholder:'Pill text'});t.value=p.text||'';t.oninput=()=>{p.text=t.value;save()};
+      const s=h('select');[['ok','✓ Do'],['no','✕ Avoid'],['warn','! Warning'],['info','i Info']].forEach(([v,n])=>s.append(h('option',{value:v},n)));s.value=p.kind||'ok';s.onchange=()=>{p.kind=s.value;save()};
+      const a=h('input',{type:'number',min:0,placeholder:'auto',title:'Spoken word number it appears on (blank = auto)'});a.className='at';a.value=p.at??'';a.oninput=()=>{p.at=a.value===''?undefined:+a.value;save()};
+      pb.append(h('div',{class:'item'},t,s,a,h('button',{class:'ibtn',onclick:()=>{b.pills.splice(i,1);save();render()}},'✕')))});
+    pb.append(h('button',{class:'btn sm',onclick:()=>{b.pills.push({text:'',kind:'ok'});save();render()}},'+ Pill'));card.append(pb);
+    const st=h('input',{type:'text',placeholder:'e.g. 🥥 🧴 (up to 2)'});st.value=(b.stickers||[]).join(' ');st.oninput=()=>{b.stickers=st.value.trim().split(/\s+/).filter(Boolean).slice(0,2);save()};card.append(h('label',{class:'f'},'Emoji stickers',st));
+    card.append(cutawayBox(b))}
+  const cb=h('div',{class:'sub'},h('b',{},'English captions (split across the spoken words, bottom of screen)'),h('span',{class:'muted'},'Amber words: comma-separated list of words/phrases to highlight.'));b.captions=b.captions||[];
+  b.captions.forEach((c,i)=>{const t=h('input',{type:'text',placeholder:'Caption text'});t.value=c.text||'';t.oninput=()=>{c.text=t.value;save()};const hl=h('input',{type:'text',placeholder:'highlight, words'});hl.value=(c.hl||[]).join(', ');hl.oninput=()=>{c.hl=hl.value.split(',').map(x=>x.trim()).filter(Boolean);save()};
+    cb.append(h('div',{class:'cap'},t,hl,h('button',{class:'ibtn',onclick:()=>{b.captions.splice(i,1);save();render()}},'✕')))});
+  cb.append(h('button',{class:'btn sm',onclick:()=>{b.captions.push({text:'',hl:[]});save();render()}},'+ Caption'));card.append(cb);return card}
+function cutawayBox(b){
+  const c=b.cutaway=b.cutaway||{mode:'none',share:1,file:'',prompt:''};
+  const box=h('div',{class:'sub'},h('b',{},'Full-screen cutaway (B-roll image)'));
+  box.append(sel('Mode',[['none','None – presenter only'],['image','Show an image']],()=>c.mode||'none',v=>c.mode=v));
+  if(c.mode==='image'){
+    box.append(h('label',{class:'f'},'How much of the beat shows the image: '+Math.round((c.share??1)*100)+'%',(()=>{const r=h('input',{type:'range',min:25,max:100,step:5});r.value=Math.round((c.share??1)*100);r.oninput=()=>{c.share=r.value/100;r.parentElement.firstChild.textContent='How much of the beat shows the image: '+r.value+'%';save()};return r})()));
+    box.append(field('Image prompt (used by ComfyUI)',c,'prompt',{ta:true}));
+    const img=c.file?h('img',{class:'thumb',src:'/api/p/'+PID+'/media/'+c.file+'?'+Date.now()}):h('div',{class:'thumb muted',style:'display:grid;place-items:center;text-align:center;font-size:11px'},'no image yet (gradient used)');
+    const fi=h('input',{type:'file',accept:'image/*',class:'hide'});fi.onchange=()=>upFile(fi.files[0],'image',b.id);
+    const gb=h('button',{class:'btn sm pri',onclick:()=>runGen(gb,{step:'image',beat:b.id},'Generate with ComfyUI')},'Generate with ComfyUI');
+    box.append(h('div',{class:'row'},img,h('div',{class:'col'},h('button',{class:'btn sm',onclick:()=>fi.click()},'Upload image'),gb),fi))}
+  return box}
+
+/* ---------------- uploads / jobs ---------------- */
+async function upFile(f,kind,beat){if(!f)return;toast('Uploading '+f.name+' …',20000);
+  try{const q=new URLSearchParams({kind,filename:f.name});if(beat)q.set('beat',beat);await api('/api/p/'+PID+'/upload?'+q,{method:'POST',body:f});toast('Uploaded');await refresh(true)}catch(e){toast('Upload failed: '+e.message)}}
+async function pollJob(id,onp){for(;;){const j=await api('/api/jobs/'+id);onp&&onp(j);if(j.status!=='running')return j;await new Promise(r=>setTimeout(r,900))}}
+async function runGen(btn,body,label){btn.disabled=true;const old=btn.textContent;btn.textContent='Working…';
+  try{const r=await post('/api/p/'+PID+'/generate',body);const j=await pollJob(r.job,j=>btn.textContent=Math.round(j.progress*100)+'% '+j.message.slice(0,24));if(j.status==='error')throw new Error(j.error);toast('Done');await refresh(true)}
+  catch(e){toast(e.message,7000)}finally{btn.disabled=false;btn.textContent=old}}
+
+/* ---------------- media tab ---------------- */
+function viewMedia(c){
+  const m=ST.media;const S=SPEC.settings=SPEC.settings||{};S.workflows=S.workflows||{};
+  const up=(title,kind,desc,have,accept)=>{const fi=h('input',{type:'file',accept,class:'hide'});fi.onchange=()=>upFile(fi.files[0],kind);
+    return h('div',{class:'sub'},h('div',{class:'row'},h('b',{style:'flex:1'},title),h('span',{class:have?'ok':'muted'},have?'✓ added':'not added')),h('span',{class:'muted'},desc),h('div',{class:'row'},h('button',{class:'btn sm',onclick:()=>fi.click()},have?'Replace':'Choose file'),fi))};
+  c.append(h('div',{class:'card col'},h('h3',{},'Talking-head + voice'),
+    up('Talking-head clip','aroll','Your presenter video with audio (MP4/MOV, any size; it is cropped to 9:16). Made with HeyGen, ComfyUI or filmed yourself.',m.aroll,'video/*'),
+    up('Separate voice track (optional)','voice','Only if the voice is a separate file; otherwise the clip’s own audio is used.',m.voice,'audio/*'),
+    h('div',{class:'sub'},h('b',{},'Sync captions to the audio'),h('span',{class:'muted'},ST.words.aligned?('✓ Synced using '+ST.words.method+'. Re-run after changing your clip or script.'):(ST.words.stale?'Your script changed after syncing — re-run.':'Not synced yet — previews use estimated timing.')),
+      (()=>{const b=h('button',{class:'btn pri',onclick:async()=>{b.disabled=true;try{const r=await post('/api/p/'+PID+'/align',{});const j=await pollJob(r.job,j=>b.textContent=j.message);if(j.status==='error')throw new Error(j.error);toast(j.message);await refresh(true)}catch(e){toast(e.message,6000)}b.disabled=false;b.textContent='Sync words to audio'}},'Sync words to audio');return b})(),
+      h('span',{class:'muted'},'Uses faster-whisper if installed; otherwise a silence-aware aligner (needs only ffmpeg). If your TTS returns word timestamps, POST them to /api/p/<id>/words for exact sync.'))));
+  const wfBox=(step,title,hint)=>h('details',{},h('summary',{},title),h('span',{class:'muted'},hint),(()=>{const t=h('textarea',{class:'mono',placeholder:'Paste API-format workflow JSON'});t.value=S.workflows[step]||'';t.oninput=()=>{S.workflows[step]=t.value;save()};return t})());
+  c.append(h('div',{class:'card col'},h('h3',{},'ComfyUI (optional – run everything yourself, no per-video credits)'),
+    h('div',{class:'row'},h('div',{style:'flex:1;min-width:200px'},field('ComfyUI address',S,'comfy_url',{ph:'http://192.168.1.20:8188'})),(()=>{const b=h('button',{class:'btn',onclick:async()=>{try{const r=await post('/api/comfy/ping',{url:S.comfy_url});toast(r.ok?('Connected ✓ GPU: '+r.gpu+' '+r.version):r.error,6000)}catch(e){toast(e.message)}}},'Test connection');return b})()),
+    h('div',{class:'grid2'},field('Checkpoint file name',S,'ckpt'),field('Image style (added to every prompt)',S,'style')),
+    h('div',{class:'grid2'},field('Image width',S,'img_w',{type:'number'}),field('Image height',S,'img_h',{type:'number'})),
+    field('Negative prompt',S,'negative'),
+    wfBox('image','Image workflow (optional – built-in text-to-image is used if empty)','Placeholders: {{prompt}} {{negative}} {{width}} {{height}} {{seed}} {{ckpt}}'),
+    wfBox('tts','Voice (TTS / voice-clone) workflow','Placeholders: {{text}} {{seed}} {{ref_audio}} (optional reference voice). Must end in a Save Audio node.'),
+    wfBox('talk','Lip-sync talking-head workflow','Placeholders: {{image}} {{audio}} {{seed}}. Must end in a Save/Video Combine node.'),
+    h('div',{class:'row'},up('Presenter photo','presenter','Front-facing photo for the lip-sync workflow.',m.presenter,'image/*'),up('Reference voice sample','voice_ref','10–30 s clean recording for voice cloning.',false,'audio/*')),
+    h('div',{class:'row'},(()=>{const b=h('button',{class:'btn pri',onclick:()=>runGen(b,{step:'tts'})},'1 · Generate voice');return b})(),(()=>{const b=h('button',{class:'btn pri',onclick:()=>runGen(b,{step:'talk'})},'2 · Generate talking head');return b})()),
+    h('span',{class:'muted'},'Generated files land in the project and are used automatically. Then press “Sync words to audio”.')))}
+
+/* ---------------- render tab ---------------- */
+function viewRender(c){
+  const m=ST.media,ok=(d,t)=>h('div',{class:'check'+(d?' d':'')},h('span',{class:'i'},d?'✓':''),t);
+  const missing=SPEC.beats.filter(b=>(b.cutaway||{}).mode==='image'&&!b.cutaway.file).length;
+  const card=h('div',{class:'card col'},h('h3',{},'Finish'),
+    ok(m.aroll,'Talking-head clip added'),ok(ST.words.aligned,'Words synced to the audio'),ok(missing===0,missing?missing+' cutaway(s) have no image (a gradient will be used)':'All cutaways have images'),
+    h('div',{class:'row'},h('label',{class:'row'},(()=>{const i=h('input',{type:'checkbox'});i.checked=(SPEC.audio||{}).music!==false;i.onchange=()=>{SPEC.audio=SPEC.audio||{};SPEC.audio.music=i.checked;save()};return i})(),'Music bed'),
+      h('label',{class:'row'},(()=>{const i=h('input',{type:'checkbox'});i.checked=(SPEC.audio||{}).sfx!==false;i.onchange=()=>{SPEC.audio=SPEC.audio||{};SPEC.audio.sfx=i.checked;save()};return i})(),'Whoosh / pop SFX')));
+  const bar=h('div',{class:'prog'},h('i')),msg=h('span',{class:'muted'});
+  const go=h('button',{class:'btn pri',disabled:!(m.aroll&&ST.words.aligned),onclick:async()=>{go.disabled=true;bar.firstChild.style.width='2%';
+    try{const r=await post('/api/p/'+PID+'/render',{});const j=await pollJob(r.job,j=>{bar.firstChild.style.width=Math.max(2,j.progress*100)+'%';msg.textContent=j.message});if(j.status==='error')throw new Error(j.error);msg.textContent='Finished · '+j.result.seconds+'s · '+(j.result.bytes/1e6).toFixed(1)+' MB';await refresh(true);TAB='render';render()}catch(e){toast(e.message,7000);msg.textContent=e.message}go.disabled=false}},'Render reel (MP4)');
+  card.append(h('div',{class:'row'},go,msg),bar);c.append(card);
+  if(ST.rendered){c.append(h('div',{class:'card col'},h('h3',{},'Your reel'),h('div',{class:'phone',style:'max-width:300px'},h('video',{src:'/api/p/'+PID+'/download?v='+Date.now(),controls:true,playsinline:true})),
+    h('div',{class:'row'},h('a',{class:'btn pri',href:'/api/p/'+PID+'/download?dl=1',download:''},'Download MP4'),h('span',{class:'muted'},'1080×1920 (9:16) H.264 + AAC, loudness −14 LUFS — ready for Instagram.'))))}}
+
+loadProjects();
+</script>
+</body>
+</html>
